@@ -3,7 +3,7 @@ data:
   random_state: 42
 
 model:
-  n_estimators: 100
+  n_estimators: 150
   max_depth: 5
   random_state: 42
   save_path: "models/rf_model.joblib"
