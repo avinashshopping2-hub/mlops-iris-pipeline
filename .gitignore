@@ -1,0 +1,17 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Generated model artifacts and logs (never push to Git!)
+models/*.joblib
+logs/*.log
+
+# Environment secrets
+.env
+
