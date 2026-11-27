@@ -1,0 +1,16 @@
+services:
+  ml-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: iris-ml-api:v2
+    container_name: iris-ml-service
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=production
+      - MODEL_PATH=models/rf_model.joblib
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
