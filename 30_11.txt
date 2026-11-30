@@ -1,0 +1,6 @@
+total 16
+-rw-rw-r--  1 avinash avinash   21 Nov 28 18:21 README.md
+drwxrwxr-x 10 avinash avinash 4096 Nov 28 18:39 mlops-day1
+-rwxrwxr-x  1 avinash avinash  496 Nov 30 22:23 a.out
+-rw-rw-r--  1 avinash avinash   99 Nov 30 22:23 abc.txt
+-rw-rw-r--  1 avinash avinash    0 Nov 30 22:24 30_11.txt
