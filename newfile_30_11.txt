@@ -1,0 +1,21 @@
+total 364
+drwxrwxr-x 3 avinash avinash   4096 Nov 30 23:00 ..
+-rwxrwxr-x 1 avinash avinash    831 Nov 30 23:00 run_pipeline.sh
+-rw-rw-r-- 1 avinash avinash     62 Nov 30 23:00 requirements.txt
+-rw-rw-r-- 1 avinash avinash   1333 Nov 30 23:00 README.md
+-rw-rw-r-- 1 avinash avinash    352 Nov 30 23:00 pyproject.toml
+-rw-rw-r-- 1 avinash avinash      0 Nov 30 23:00 os
+-rw-rw-r-- 1 avinash avinash   1076 Nov 30 23:00 main.py
+-rw-rw-r-- 1 avinash avinash    220 Nov 30 23:00 .gitignore
+-rw-rw-r-- 1 avinash avinash     69 Nov 30 23:00 .env.example
+-rw-rw-r-- 1 avinash avinash     77 Nov 30 23:00 .dockerignore
+-rw-rw-r-- 1 avinash avinash    669 Nov 30 23:00 Dockerfile
+-rw-rw-r-- 1 avinash avinash    323 Nov 30 23:00 docker-compose.yml
+-rw-rw-r-- 1 avinash avinash    184 Nov 30 23:00 config.yaml
+-rw-rw-r-- 1 avinash avinash      0 Nov 30 23:00 time
+drwxrwxr-x 2 avinash avinash   4096 Nov 30 23:00 tests
+drwxrwxr-x 2 avinash avinash   4096 Nov 30 23:00 src
+-rw-rw-r-- 1 avinash avinash 303358 Nov 30 23:00 uv.lock
+drwxrwxr-x 8 avinash avinash   4096 Nov 30 23:00 .git
+-rw-rw-r-- 1 avinash avinash      0 Nov 30 23:02 newfile_30_11.txt
+drwxrwxr-x 5 avinash avinash   4096 Nov 30 23:02 .
