@@ -1,10 +1,11 @@
 import os
 import time
-from typing import List
+
+import yaml
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
-import yaml
+
 from src.logger import get_logger
 from src.predict import make_prediction
 
@@ -19,6 +20,7 @@ with open("config.yaml", "r") as f:
 
 app = FastAPI(title="Iris ML Inference API", version="1.2.0")
 
+
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
     start_time = time.time()
@@ -30,22 +32,27 @@ async def log_requests(request: Request, call_next):
     )
     return response
 
+
 class FlowerInput(BaseModel):
     sepal_length: float = Field(..., gt=0, json_schema_extra={"example": 5.1})
     sepal_width: float = Field(..., gt=0, json_schema_extra={"example": 3.5})
     petal_length: float = Field(..., gt=0, json_schema_extra={"example": 1.4})
     petal_width: float = Field(..., gt=0, json_schema_extra={"example": 0.2})
 
+
 class BatchFlowerInput(BaseModel):
-    items: List[FlowerInput]
+    items: list[FlowerInput]
+
 
 @app.get("/")
 def root():
     return {"message": "Iris ML API is running", "environment": APP_ENV}
 
+
 @app.get("/health")
 def health_check():
     return {"status": "healthy", "environment": APP_ENV, "model_path": MODEL_PATH}
+
 
 @app.get("/model-info")
 def model_info():
@@ -55,6 +62,7 @@ def model_info():
         "hyperparameters": config["model"],
         "artifact_exists": os.path.exists(MODEL_PATH),
     }
+
 
 @app.post("/predict")
 def predict(flower: FlowerInput):
@@ -71,6 +79,7 @@ def predict(flower: FlowerInput):
         raise HTTPException(status_code=404, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @app.post("/predict-batch")
 def predict_batch(batch: BatchFlowerInput):

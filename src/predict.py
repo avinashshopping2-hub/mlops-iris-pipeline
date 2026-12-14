@@ -1,10 +1,13 @@
 import os
+
 import joblib
 import mlflow.sklearn
 import numpy as np
+
 from src.logger import get_logger
 
 logger = get_logger("Predict-Module")
+
 
 def make_prediction(features: list, model_path: str = "models/rf_model.joblib") -> int:
     mlflow_uri = os.getenv("MLFLOW_MODEL_URI", "")

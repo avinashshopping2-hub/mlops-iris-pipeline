@@ -1,14 +1,19 @@
 import os
+
 import joblib
 import mlflow
 import mlflow.sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
+
 from src.logger import get_logger
 
 logger = get_logger("Train-Module")
 
-def train_and_evaluate(X_train, X_test, y_train, y_test, scaler=None, model_cfg: dict = None, **kwargs):
+
+def train_and_evaluate(
+    X_train, X_test, y_train, y_test, scaler=None, model_cfg: dict = None, **kwargs
+):
     mlflow.set_experiment("Iris-Classification-Pipeline")
 
     model_cfg = model_cfg or {}
@@ -22,7 +27,9 @@ def train_and_evaluate(X_train, X_test, y_train, y_test, scaler=None, model_cfg:
         mlflow.log_param("max_depth", max_depth)
         mlflow.log_param("random_state", random_state)
 
-        logger.info(f"Training RandomForest (n_estimators={n_estimators}, max_depth={max_depth})...")
+        logger.info(
+            f"Training RandomForest (n_estimators={n_estimators}, max_depth={max_depth})..."
+        )
         clf = RandomForestClassifier(
             n_estimators=n_estimators,
             max_depth=max_depth,
