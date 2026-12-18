@@ -1,10 +1,11 @@
 import os
 import time
-from typing import List
+
+import yaml
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
-import yaml
+
 from src.logger import get_logger
 from src.predict import make_prediction
 
@@ -37,7 +38,7 @@ class FlowerInput(BaseModel):
     petal_width: float = Field(..., gt=0, json_schema_extra={"example": 0.2})
 
 class BatchFlowerInput(BaseModel):
-    items: List[FlowerInput]
+    items: list[FlowerInput]
 
 @app.get("/")
 def root():
@@ -69,7 +70,7 @@ def predict(flower: FlowerInput):
         return {"predicted_class": prediction, "environment": APP_ENV}
     except FileNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/predict-batch")

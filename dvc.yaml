@@ -1,0 +1,13 @@
+stages:
+  train_model:
+    cmd: uv run python main.py --mode train
+    deps:
+      - data/iris.csv
+      - config.yaml
+      - main.py
+      - src/data_loader.py
+      - src/preprocess.py
+      - src/train.py
+    outs:
+      - models/rf_model.joblib:
+          cache: false
