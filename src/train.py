@@ -16,7 +16,7 @@ def train_and_evaluate(
 ):
     mlflow.set_experiment("Iris-Classification-Pipeline")
 
-    model_cfg = model_cfg or {}
+    model_cfg: dict | None = None
 
     with mlflow.start_run():
         n_estimators = model_cfg.get("n_estimators", 100)

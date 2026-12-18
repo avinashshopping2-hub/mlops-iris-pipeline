@@ -77,8 +77,9 @@ def predict(flower: FlowerInput):
         return {"predicted_class": prediction, "environment": APP_ENV}
     except FileNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=str(e))
+
 
 
 @app.post("/predict-batch")
