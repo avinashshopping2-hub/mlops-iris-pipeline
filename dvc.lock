@@ -1,0 +1,34 @@
+schema: '2.0'
+stages:
+  train_model:
+    cmd: uv run python main.py --mode train
+    deps:
+    - path: config.yaml
+      hash: md5
+      md5: 55d2903553e87bbee769102603011996
+      size: 207
+    - path: data/iris.csv
+      hash: md5
+      md5: 8e7884b5022fb1fb557305dd51ca198a
+      size: 2957
+    - path: main.py
+      hash: md5
+      md5: 63407407b0849c4ed497f7ca9c964be0
+      size: 1076
+    - path: src/data_loader.py
+      hash: md5
+      md5: 7b843122b2bc75a8e79c376d73d31a64
+      size: 366
+    - path: src/preprocess.py
+      hash: md5
+      md5: 7c4a28f62d3ade67a0f6f73f87948413
+      size: 826
+    - path: src/train.py
+      hash: md5
+      md5: 702d9442a8b3eab074809b8c8a914e4d
+      size: 1786
+    outs:
+    - path: models/rf_model.joblib
+      hash: md5
+      md5: 1007a67871ecf5a41fe685dc8d874b20
+      size: 11217

@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from src.api import app
 
 # Create a simulated browser/client to test our API without starting uvicorn
