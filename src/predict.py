@@ -1,7 +1,9 @@
 import os
+
 import joblib
 import mlflow.sklearn
 import numpy as np
+
 from src.logger import get_logger
 
 logger = get_logger("Predict-Module")
