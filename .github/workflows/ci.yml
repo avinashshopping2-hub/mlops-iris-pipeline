@@ -1,4 +1,4 @@
-name: MLOps CI Pipeline
+name: MLOps CI/CD Pipeline
 
 on:
   push:
@@ -28,3 +28,31 @@ jobs:
 
       - name: 6. Verify Production Docker Image Builds
         run: docker build -t iris-mlops-api:ci-test .
+
+  publish-docker-image:
+    needs: lint-test-and-build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: 1. Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: 2. Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 3. Build and Push Tagged Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/mlops-iris-pipeline:latest
+            ghcr.io/${{ github.repository_owner }}/mlops-iris-pipeline:${{ github.sha }}
