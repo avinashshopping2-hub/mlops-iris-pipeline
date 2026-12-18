@@ -1,14 +1,16 @@
 import os
+
 import joblib
 import mlflow
 import mlflow.sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
+
 from src.logger import get_logger
 
 logger = get_logger("Train-Module")
 
-def train_and_evaluate(X_train, X_test, y_train, y_test, scaler=None, model_cfg: dict = None, **kwargs):
+def train_and_evaluate(X_train, X_test, y_train, y_test, scaler=None, model_cfg: dict | None = None, **kwargs):
     mlflow.set_experiment("Iris-Classification-Pipeline")
 
     model_cfg = model_cfg or {}
