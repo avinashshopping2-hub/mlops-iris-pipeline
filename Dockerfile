@@ -8,13 +8,20 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 COPY config.yaml main.py ./
+COPY data/ ./data/
 COPY src/ ./src/
 
 RUN uv run python main.py --mode train
 
 # Security best practice: run as a non-root user instead of root
-RUN useradd -m mluser && chown -R mluser:mluser /app
-USER mluser
+RUN mkdir -p models logs && \
+    MLFLOW_TRACKING_URI=sqlite:///tmp/mlflow.db uv run python main.py --mode train && \
+    id -u appuser >/dev/null 2>&1 || useradd -m -u 1000 appuser && \
+    chown -R appuser:appuser /app && \
+    chmod -R 777 /app/logs
+
+
+USER appuser
 
 EXPOSE 8000
 

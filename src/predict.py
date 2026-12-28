@@ -20,7 +20,7 @@ def make_prediction(features: list, model_path: str = "models/rf_model.joblib") 
         else:
             input_data = np.array([features])
         prediction = model.predict(input_data)
-        return int(prediction)
+        return int(prediction[0])
 
     # 2. Local / Fallback Mode: Load bundle from disk
     if not os.path.exists(model_path):
@@ -32,4 +32,4 @@ def make_prediction(features: list, model_path: str = "models/rf_model.joblib") 
 
     input_data = scaler.transform([features])
     prediction = model.predict(input_data)
-    return int(prediction)
+    return int(prediction[0])
